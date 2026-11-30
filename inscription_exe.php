@@ -7,7 +7,7 @@ $crypt_key = $_ENV['encryption'];
 $pseudo = htmlspecialchars($_POST["pseudo"]);
 $pseudo_chif = chiffrer_donnee($pseudo, $crypt_key);
 $mdp = htmlspecialchars($_POST["mdp"]);
-$mdp_hash = hasher_mdp($mdp);
+$mdp_hash = hasher_mdp($mdp, bin2hex(random_bytes(16)));
 $mdpConf = htmlspecialchars($_POST["mdpConf"]);
 $nom = htmlspecialchars($_POST["nom"]);
 $nom_chif = chiffrer_donnee($nom, $crypt_key);
@@ -41,11 +41,12 @@ if (!verif_donnees($pseudo, $mdp, $mdpConf, $mail, $tel)) {
 } else {
     $resultat = false;
     try {
-        $requeteInsertion = "INSERT INTO `client` (`IDCLIENT`, `PSEUDO`, `MDP`, `NOM`, `PRENOM`, `MAIL`, `TEL`) VALUES (NULL, :pseudo, :mdp, :nom, :prenom, :mail, :tel);";
+        $requeteInsertion = "INSERT INTO `client` (`IDCLIENT`, `PSEUDO`, `MDP`, `SEL`, `NOM`, `PRENOM`, `MAIL`, `TEL`) VALUES (NULL, :pseudo, :mdp, :sel, :nom, :prenom, :mail, :tel);";
         $statement = $mon_pdo->prepare($requeteInsertion);
         $resultat = $statement->execute([
             ":pseudo" => $pseudo_chif,
-            ":mdp" => $mdp_hash,
+            ":mdp" => $mdp_hash['mdp'],
+            ":sel" => $mdp_hash['sel'],
             ":nom" => $nom_chif,
             ":prenom" => $prenom_chif,
             ":mail" => $mail_chif,

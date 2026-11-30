@@ -43,7 +43,7 @@ $reponse->execute([
 
 
 $client = $reponse->fetch(PDO::FETCH_ASSOC);
-if ($client!=null && verifier_mdp($mdpCo, $client['MDP'])) {
+if ($client!=null && verifier_mdp($mdpCo, $client['SEL'], $client['MDP'])) {
     
     $tmpPath = __DIR__ . '/tmp';
     if (is_dir($tmpPath)) {
@@ -58,7 +58,7 @@ if ($client!=null && verifier_mdp($mdpCo, $client['MDP'])) {
     if ($client==null){
         error_log("Echec de la connexion, client inexistant : " . $pseudoCo,0);
     }
-    if ($client!=null && !verifier_mdp($mdpCo, $client['MDP'])){
+    if ($client!=null && !verifier_mdp($mdpCo, $client['SEL'], $client['MDP'])){
         error_log("Echec de la connexion, MdP incorrect, au compte du client n°" .  $client["IDCLIENT"],0);
     }
      header("location:./index.php?page=connexionClient&erreur=1");
