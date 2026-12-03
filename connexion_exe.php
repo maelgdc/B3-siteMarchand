@@ -27,10 +27,10 @@ if (isset($_GET["deco"])) {
 
 
 if (strlen($loginCo) < 1) {
-    header("location:./index.php?page=connexion&erreur=1");
+    header("location:./index.php?page=connexion&erreur=".urlencode("1"));
     exit();
 } else if ($mdpCo == "") {
-    header("location:./index.php?page=connexion&erreur=2");
+    header("location:./index.php?page=connexion&erreur=".urlencode("2"));
     exit();
 } else {
     $requete_sql = "SELECT * FROM users WHERE login='$loginCo'";
@@ -44,9 +44,9 @@ if (strlen($loginCo) < 1) {
         session_start();
         $_SESSION['user'] = $resultat["login"];
         $_SESSION['role'] = $resultat["role"];
-        header("location:./index.php?page=admin&connexion=true");
+        header("location:./index.php?page=admin&connexion=".urlencode("true"));
         exit();
     } else {
-        header("location:./index.php?page=connexion&erreur=4");
+        header("location:./index.php?page=connexion&erreur=".urlencode("4"));
     }
 }

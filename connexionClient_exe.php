@@ -53,7 +53,7 @@ if ($client != null && verifier_mdp($mdpCo, $client['SEL'], $client['MDP'])) {
     $_SESSION['client'] = dechiffrer_donnee($client["PSEUDO"], $crypt_key);
     $_SESSION['idClient'] = $client["IDCLIENT"];
     error_log("Réussite de la connexion au compte du client n°" .  $_SESSION['idClient'], 0);
-    header("location:./index.php?page=produit&connexion=true");
+    header("location:./index.php?page=produit");
     exit();
 } else {
     if ($client == null) {
@@ -62,6 +62,6 @@ if ($client != null && verifier_mdp($mdpCo, $client['SEL'], $client['MDP'])) {
     if ($client != null && !verifier_mdp($mdpCo, $client['SEL'], $client['MDP'])) {
         error_log("Echec de la connexion, MdP incorrect, au compte du client n°" .  $client["IDCLIENT"], 0);
     }
-    header("location:./index.php?page=connexionClient&erreur=1");
+    header("location:./index.php?page=connexionClient&erreur=".urlencode("1"));
     exit();
 }

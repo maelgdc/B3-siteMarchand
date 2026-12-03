@@ -54,11 +54,11 @@ try {
     echo "Erreur SQL : " . $monException->getMessage();
 }
 if (!empty($clientTest)) {
-    header("Location: ./index.php?page=inscription&erreur=3");
+    header("Location: ./index.php?page=inscription&erreur=".urlencode("3"));
     exit;
 }
 if (!verif_donnees($pseudo, $mdp, $mdpConf, $mail, $tel)) {
-    header("location:./index.php?page=inscription&erreur=1");
+    header("location:./index.php?page=inscription&erreur=".urlencode("1"));
     exit();
 } else {
     $resultat = false;
@@ -76,7 +76,7 @@ if (!verif_donnees($pseudo, $mdp, $mdpConf, $mail, $tel)) {
         ]);
     } catch (PDOException $monException) {
         echo "Erreur SQL : " . $monException->getMessage();
-        header("location:./index.php?page=inscription&erreur=2");
+        header("location:./index.php?page=inscription&erreur=".urlencode("2"));
         exit();
     }
     $requete_sql = "SELECT * FROM client WHERE pseudo=:pseudo_chif";
@@ -94,6 +94,6 @@ if (!verif_donnees($pseudo, $mdp, $mdpConf, $mail, $tel)) {
     session_start();
     $_SESSION['client'] = dechiffrer_donnee($resultat["PSEUDO"], $crypt_key);
     $_SESSION['idClient'] = $resultat["IDCLIENT"];
-    header("location:./index.php?page=produit&connexion=true");
+    header("location:./index.php?page=produit");
     exit();
 }
