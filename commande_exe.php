@@ -23,10 +23,10 @@ if ($commande) {
     $requete_sql = "SELECT * FROM contenir WHERE numCommande='$numCommande' AND idProduit='$idproduit'";
     $reponse = $mon_pdo->query($requete_sql); // exécution
     $testContenir = $reponse->fetch(); // récupère tous les résultats
-    $stock=$produit['STOCK']-$quantite;
+    $stock = $produit['STOCK'] - $quantite;
     $requete_sql = "UPDATE `produit` SET `STOCK` = '$stock' WHERE `produit`.`IDPRODUIT` =' $idproduit' ";
     $reponse = $mon_pdo->query($requete_sql); // exécution
-    header("location:./index.php?page=panier");
+
     if ($testContenir) {
         $quantite = $quantite + $testContenir["QUANTITE"];
         $requete_sql = "UPDATE `contenir` SET `QUANTITE` = '$quantite' WHERE `contenir`.`NUMCOMMANDE` =' $numCommande' AND `contenir`.`IDPRODUIT` =' $idproduit' ";
@@ -35,6 +35,8 @@ if ($commande) {
         $requete_sql = "INSERT INTO `contenir` (`NUMCOMMANDE`, `IDPRODUIT`, `QUANTITE`) VALUES ('$numCommande', '$idproduit', '$quantite');";
         $reponse = $mon_pdo->query($requete_sql); // exécution
     }
+    header("location:./index.php?page=panier");
+    exit();
 } else {
     $requete_sql = "INSERT INTO `commande` (`NUMCOMMANDE`, `IDCLIENT`, `IDSTATUT`, `DATE`) VALUES (NULL, '$idclient', 'ENC', NOW());";
     echo $requete_sql;
@@ -46,10 +48,9 @@ if ($commande) {
     $requete_sql = "SELECT * FROM contenir WHERE numCommande='$numCommande' AND idProduit='$idproduit'";
     $reponse = $mon_pdo->query($requete_sql); // exécution
     $testContenir = $reponse->fetch(); // récupère tous les résultats
-    $stock=$produit['STOCK']-$quantite;
+    $stock = $produit['STOCK'] - $quantite;
     $requete_sql = "UPDATE `produit` SET `STOCK` = '$stock' WHERE `produit`.`IDPRODUIT` =' $idproduit' ";
     $reponse = $mon_pdo->query($requete_sql); // exécution
-    header("location:./index.php?page=panier");
     if ($testContenir) {
         $quantite = $quantite + $testContenir["QUANTITE"];
         $requete_sql = "UPDATE `CONTENIR` SET `QUANTITE` = '$quantite' WHERE `contenir`.`NUMCOMMANDE` =' $numCommande' AND `contenir`.`IDPRODUIT` =' $idproduit' ";
@@ -58,4 +59,6 @@ if ($commande) {
         $requete_sql = "INSERT INTO `contenir` (`NUMCOMMANDE`, `IDPRODUIT`, `QUANTITE`) VALUES ('$numCommande', '$idproduit', '$quantite');";
         $reponse = $mon_pdo->query($requete_sql); // exécution
     }
+    header("location:./index.php?page=panier");
+    exit();
 }

@@ -1,7 +1,7 @@
 <?php
 
 if (isset($_GET["deco"])) {
-    error_log("Déconnexion du compte du client n°" .  $_SESSION['idClient'],0);
+    error_log("Déconnexion du compte du client n°" .  $_SESSION['idClient'], 0);
     $_SESSION = array();
     // If it's desired to kill the session, also delete the session cookie.
     // Note: This will destroy the session, and not just the session data!
@@ -43,8 +43,8 @@ $reponse->execute([
 
 
 $client = $reponse->fetch(PDO::FETCH_ASSOC);
-if ($client!=null && verifier_mdp($mdpCo, $client['SEL'], $client['MDP'])) {
-    
+if ($client != null && verifier_mdp($mdpCo, $client['SEL'], $client['MDP'])) {
+
     $tmpPath = __DIR__ . '/tmp';
     if (is_dir($tmpPath)) {
         session_save_path($tmpPath);
@@ -52,18 +52,16 @@ if ($client!=null && verifier_mdp($mdpCo, $client['SEL'], $client['MDP'])) {
     session_start();
     $_SESSION['client'] = dechiffrer_donnee($client["PSEUDO"], $crypt_key);
     $_SESSION['idClient'] = $client["IDCLIENT"];
-    error_log("Réussite de la connexion au compte du client n°" .  $_SESSION['idClient'],0);
-     header("location:./index.php?page=produit&connexion=true");
+    error_log("Réussite de la connexion au compte du client n°" .  $_SESSION['idClient'], 0);
+    header("location:./index.php?page=produit&connexion=true");
+    exit();
 } else {
-    if ($client==null){
-        error_log("Echec de la connexion, client inexistant : " . $pseudoCo,0);
+    if ($client == null) {
+        error_log("Echec de la connexion, client inexistant : " . $pseudoCo, 0);
     }
-    if ($client!=null && !verifier_mdp($mdpCo, $client['SEL'], $client['MDP'])){
-        error_log("Echec de la connexion, MdP incorrect, au compte du client n°" .  $client["IDCLIENT"],0);
+    if ($client != null && !verifier_mdp($mdpCo, $client['SEL'], $client['MDP'])) {
+        error_log("Echec de la connexion, MdP incorrect, au compte du client n°" .  $client["IDCLIENT"], 0);
     }
-     header("location:./index.php?page=connexionClient&erreur=1");
+    header("location:./index.php?page=connexionClient&erreur=1");
+    exit();
 }
-
-
-
-

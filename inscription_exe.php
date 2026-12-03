@@ -2,6 +2,27 @@
 require './info_bdd.php';
 require './gestion_secrets.php';
 
+
+if (isset($_GET["deco"])) {
+    session_destroy();
+    header("location:./index.php?page=acceuil");
+    exit();
+}
+
+function verif_donnees(string $login, string $mdp, string $mdpConf, ?string $mail, ?string $tel): bool
+{
+    if (
+        strlen($login) >= 4 &&
+        preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{12,}$/", $mdp) &&
+        preg_match("/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/", $mail) || $mail == null &&
+        preg_match("/^0[1-9][0-9]{8}$/", $tel) || $tel == null &&
+        $mdp == $mdpConf
+    ) {
+        return True;
+    } else return False;
+}
+
+
 $crypt_key = $_ENV['encryption'];
 
 $pseudo = htmlspecialchars($_POST["pseudo"]);
@@ -38,6 +59,7 @@ if (!empty($clientTest)) {
 }
 if (!verif_donnees($pseudo, $mdp, $mdpConf, $mail, $tel)) {
     header("location:./index.php?page=inscription&erreur=1");
+    exit();
 } else {
     $resultat = false;
     try {
@@ -55,6 +77,7 @@ if (!verif_donnees($pseudo, $mdp, $mdpConf, $mail, $tel)) {
     } catch (PDOException $monException) {
         echo "Erreur SQL : " . $monException->getMessage();
         header("location:./index.php?page=inscription&erreur=2");
+        exit();
     }
     $requete_sql = "SELECT * FROM client WHERE pseudo=:pseudo_chif";
     $reponse = $mon_pdo->prepare($requete_sql);
@@ -72,22 +95,5 @@ if (!verif_donnees($pseudo, $mdp, $mdpConf, $mail, $tel)) {
     $_SESSION['client'] = dechiffrer_donnee($resultat["PSEUDO"], $crypt_key);
     $_SESSION['idClient'] = $resultat["IDCLIENT"];
     header("location:./index.php?page=produit&connexion=true");
-}
-
-if (isset($_GET["deco"])) {
-    session_destroy();
-    header("location:./index.php?page=acceuil");
-}
-
-function verif_donnees(string $login, string $mdp, string $mdpConf, ?string $mail, ?string $tel): bool
-{
-    if (
-        strlen($login) >= 4 &&
-        preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{12,}$/", $mdp) &&
-        preg_match("/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/", $mail) || $mail == null &&
-        preg_match("/^0[1-9][0-9]{8}$/", $tel) || $tel == null &&
-        $mdp == $mdpConf
-    ) {
-        return True;
-    } else return False;
+    exit();
 }
